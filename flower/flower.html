@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>flowers</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #ff9ec4, #ff4f81, #8e2a50);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    perspective: 1000px;
+}
+
+/* Romantic glow animation */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 70%);
+    animation: glowMove 8s linear infinite;
+}
+
+@keyframes glowMove {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* 3D Tulip */
+.tulip {
+    position: relative;
+    width: 200px;
+    height: 320px;
+    margin: 0 auto;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+    cursor: pointer;
+}
+
+.tulip:hover {
+    transform: rotateY(15deg) rotateX(10deg);
+}
+
+.petal {
+    position: absolute;
+    width: 100px;
+    height: 150px;
+    background: linear-gradient(to bottom, #ff2e75, #ff7eb3);
+    border-radius: 50% 50% 0 0;
+    top: 0;
+    left: 50px;
+    transform-origin: bottom center;
+    transition: transform 1s ease;
+    box-shadow: 0 0 25px rgba(255, 100, 150, 0.8);
+}
+
+/* 3D layered petals */
+.petal.left { transform: rotateY(-25deg) rotate(-15deg); }
+.petal.right { transform: rotateY(25deg) rotate(15deg); }
+.petal.center { z-index: 2; }
+
+/* Bloom animation class */
+.bloom .petal.left { transform: rotateY(-45deg) rotate(-25deg) scale(1.1); }
+.bloom .petal.right { transform: rotateY(45deg) rotate(25deg) scale(1.1); }
+.bloom .petal.center { transform: scale(1.15); }
+
+/* Stem */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 95px;
+    width: 10px;
+    height: 220px;
+    background: linear-gradient(to bottom, #2ecc71, #145a32);
+    border-radius: 5px;
+}
+
+/* Leaves */
+.leaf {
+    position: absolute;
+    width: 90px;
+    height: 40px;
+    background: #27ae60;
+    border-radius: 50%;
+    bottom: 100px;
+}
+
+.leaf.left {
+    left: 10px;
+    transform: rotate(-30deg);
+}
+
+.leaf.right {
+    right: 10px;
+    transform: rotate(30deg);
+}
+
+/* Romantic Text */
+h1 {
+    color: white;
+    font-size: 2.8em;
+    text-shadow: 0 0 25px #ff99cc;
+    animation: fadeIn 3s ease-in-out;
+}
+
+p {
+    color: #ffe6f0;
+    font-size: 1.3em;
+    animation: fadeIn 5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-700px) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="tulip" onclick="bloomTulip(this)">
+        <div class="petal left"></div>
+        <div class="petal center"></div>
+        <div class="petal right"></div>
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+    </div>
+
+    <h1>Baby, Flowers  For You 🌷</h1>
+    <p>Hi lang, You make my days brighter and my heart happier. I’m so lucky to have you. I love you always 💕
+💖</p>
+</div>
+
+<!-- Floating Hearts -->
+<div class="heart" style="left:10%; animation-delay:0s;">💗</div>
+<div class="heart" style="left:25%; animation-delay:2s;">💖</div>
+<div class="heart" style="left:40%; animation-delay:4s;">💘</div>
+<div class="heart" style="left:60%; animation-delay:1s;">💕</div>
+<div class="heart" style="left:80%; animation-delay:3s;">💞</div>
+
+<script>
+function bloomTulip(element) {
+    element.classList.toggle("bloom");
+}
+</script>
+
+</body>
+</html>
